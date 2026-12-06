@@ -1,0 +1,43 @@
+[
+  {
+    "date": "2026-12-06",
+    "timestamp": "2026-12-06T08:37:08.000Z",
+    "windowHours": 168,
+    "zonesAnalyzed": 39,
+    "totalRequests": 276058,
+    "model": "baseline-7d-audit",
+    "summary": "Initial baseline deployment and 7-day Observability hardening across all 39 Free-plan zones. Added sensitive probe paths, bad-bot/scanner User-Agents, and top repeat-offender scanner IPs while preserving existing zone rules.",
+    "addedIps": [
+      "88.119.168.50",
+      "93.123.109.247",
+      "195.178.110.247",
+      "195.178.110.242",
+      "172.196.43.77",
+      "172.204.88.207",
+      "20.199.187.7",
+      "20.28.216.53"
+    ],
+    "addedPaths": [
+      "/.env", "/.git", "/.svn", "/.hg", "/_darcs/", "/.htaccess", "/.htpasswd",
+      "/.aws", "/.ds_store", "/.ssh", "wp-config", "/wp-admin/install.php",
+      "/wp-login.php", "wp_filemanager.php", "xmlrpc.php", "wlwmanifest.xml",
+      "/phpinfo.php", "/info.php", "phpmyadmin", "/pma/", "/adminer",
+      "/vendor/phpunit", "eval-stdin.php", "/cgi-bin/", "/nuclei.svg",
+      "/storage/logs/laravel.log", "/config/env.js", "/sites/default/settings.php"
+    ],
+    "addedUas": [
+      "tlm-audit-scanner", "nx-zdhub", "headlesschrome", "sqlmap", "nikto",
+      "nuclei", "wpscan", "zgrab", "masscan", "acunetix", "nessus", "openvas",
+      "dirbuster", "gobuster", "feroxbuster", "ffuf", "nmap", "netsparker",
+      "havij", "hydra", "medusa", "censys", "shodan"
+    ],
+    "expiredIps": [],
+    "rejected": [],
+    "wafRollout": {
+      "created": 36,
+      "updated": 3,
+      "unchanged": 0,
+      "failed": 0
+    }
+  }
+]

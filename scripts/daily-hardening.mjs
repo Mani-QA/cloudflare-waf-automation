@@ -1,8 +1,12 @@
 import fs from 'node:fs';
 import net from 'node:net';
+import path from 'node:path';
 import { collectObservabilitySummary, topN } from '../analyze-observability.mjs';
 import { applyWafRules } from '../apply-waf-rules.mjs';
-import { loadCredentials, loadThreatIntel, saveThreatIntel } from '../lib/config.mjs';
+import { INTEL_PATH, ROOT_DIR, loadCredentials, loadThreatIntel, saveThreatIntel } from '../lib/config.mjs';
+
+const DOCS_HISTORY_PATH = path.join(ROOT_DIR, 'docs', 'data', 'history.json');
+const DOCS_INTEL_PATH = path.join(ROOT_DIR, 'docs', 'data', 'threat-intel.json');
 
 const FALLBACK_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const DYNAMIC_IP_TTL_DAYS = 14;
@@ -366,6 +370,47 @@ function mergeIntel(intel, geminiResult, summary) {
   return changes;
 }
 
+function updatePagesHistory(summary, modelName, geminiResult, changes, wafCounts, intel) {
+  fs.mkdirSync(path.dirname(DOCS_HISTORY_PATH), { recursive: true });
+  let history = [];
+  if (fs.existsSync(DOCS_HISTORY_PATH)) {
+    try {
+      history = JSON.parse(fs.readFileSync(DOCS_HISTORY_PATH, 'utf8'));
+    } catch {
+      history = [];
+    }
+  }
+  const nowIso = new Date().toISOString();
+  const entry = {
+    date: nowIso.slice(0, 10),
+    timestamp: nowIso,
+    windowHours: summary.hours,
+    zonesAnalyzed: summary.zoneCount,
+    totalRequests: summary.totalRequests,
+    model: modelName || 'none',
+    summary: geminiResult
+      ? geminiResult.summary
+      : 'Scheduled check ran without GEMINI_API_KEY; enforced baseline and TTL expiration.',
+    addedIps: changes.addedIps,
+    addedPaths: changes.addedPaths,
+    addedUas: changes.addedUas,
+    expiredIps: changes.expiredIps,
+    rejected: changes.rejected,
+    wafRollout: {
+      created: wafCounts.created,
+      updated: wafCounts.updated,
+      unchanged: wafCounts.unchanged,
+      failed: wafCounts.failed,
+    },
+  };
+  history.unshift(entry);
+  if (history.length > 90) {
+    history = history.slice(0, 90);
+  }
+  fs.writeFileSync(DOCS_HISTORY_PATH, `${JSON.stringify(history, null, 2)}\n`, 'utf8');
+  fs.writeFileSync(DOCS_INTEL_PATH, `${JSON.stringify(intel, null, 2)}\n`, 'utf8');
+}
+
 function writeJobSummary(summary, geminiResult, changes, wafCounts, dryRun) {
   const lines = [
     `## Daily Cloudflare WAF Hardening${dryRun ? ' (Dry Run)' : ''}`,
@@ -396,8 +441,9 @@ async function main() {
   const summary = await collectObservabilitySummary({ hours: opts.hours, limit: 2000 });
 
   let geminiResult = null;
+  let modelName = null;
   if (geminiApiKey) {
-    const modelName = await resolveLatestGeminiModel(geminiApiKey);
+    modelName = await resolveLatestGeminiModel(geminiApiKey);
     console.log(`Analyzing probe patterns with Gemini (${modelName})...`);
     geminiResult = await analyzeWithGemini(summary, intel, geminiApiKey, modelName);
   } else {
@@ -417,6 +463,10 @@ async function main() {
   }
 
   const wafCounts = await applyWafRules({ dryRun: opts.dryRun, intel });
+  if (!opts.dryRun) {
+    updatePagesHistory(summary, modelName, geminiResult, changes, wafCounts, intel);
+    console.log('Updated docs/data/history.json and docs/data/threat-intel.json');
+  }
   writeJobSummary(summary, geminiResult, changes, wafCounts, opts.dryRun);
 
   if (wafCounts.failed > 0) {

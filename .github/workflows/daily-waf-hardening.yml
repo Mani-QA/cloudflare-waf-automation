@@ -40,15 +40,15 @@ jobs:
           LOOKBACK_HOURS: ${{ inputs.hours || '24' }}
         run: node scripts/daily-hardening.mjs
 
-      - name: Commit updated threat intel state
+      - name: Commit updated threat intel & Pages history
         if: ${{ inputs.dry_run != true }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet state/threat-intel.json; then
-            git add state/threat-intel.json
-            git commit -m "chore(waf): update daily threat intel [skip ci]"
+          if ! git diff --quiet state/threat-intel.json docs/data/history.json docs/data/threat-intel.json; then
+            git add state/threat-intel.json docs/data/history.json docs/data/threat-intel.json
+            git commit -m "chore(waf): update daily threat intel & history [skip ci]"
             git push
           else
-            echo "No threat-intel.json changes to commit."
+            echo "No state or history changes to commit."
           fi

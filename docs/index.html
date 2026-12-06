@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloudflare WAF Threat Intel &amp; Change Log</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <h1>Cloudflare WAF Threat Intel &amp; Change Log</h1>
+        <p class="subtitle">Daily automated observability analysis, Gemini threat classification, and WAF rule updates across 39 zones.</p>
+      </div>
+      <div id="last-updated" class="badge blue">Loading...</div>
+    </header>
+
+    <section class="stats-grid" aria-label="Summary metrics">
+      <div class="stat-card">
+        <div class="stat-label">Logged Runs</div>
+        <div class="stat-value" id="stat-runs">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Blocked IPs</div>
+        <div class="stat-value" id="stat-ips">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Blocked Paths</div>
+        <div class="stat-value" id="stat-paths">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Blocked Bot UAs</div>
+        <div class="stat-value" id="stat-uas">-</div>
+      </div>
+    </section>
+
+    <section aria-label="Threat and change timeline">
+      <h2>Threats Identified &amp; Changes by Date</h2>
+      <div class="controls">
+        <input type="search" id="search-input" placeholder="Filter by IP, path, user-agent, model, or summary..." aria-label="Search history" />
+        <input type="date" id="date-input" aria-label="Filter by date" />
+      </div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <section aria-label="Current active threat intelligence">
+      <h2>Current Active Blocklist</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="ips" role="tab" aria-selected="true">Scanner IPs</button>
+        <button class="tab-btn" data-tab="paths" role="tab" aria-selected="false">Sensitive Paths</button>
+        <button class="tab-btn" data-tab="uas" role="tab" aria-selected="false">Bad Bot UAs</button>
+        <button class="tab-btn" data-tab="countries" role="tab" aria-selected="false">Blocked Countries</button>
+      </div>
+      <div id="intel-panel" class="intel-panel"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
