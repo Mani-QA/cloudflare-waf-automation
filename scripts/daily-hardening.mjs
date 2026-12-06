@@ -4,7 +4,7 @@ import { collectObservabilitySummary, topN } from '../analyze-observability.mjs'
 import { applyWafRules } from '../apply-waf-rules.mjs';
 import { loadCredentials, loadThreatIntel, saveThreatIntel } from '../lib/config.mjs';
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const FALLBACK_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const DYNAMIC_IP_TTL_DAYS = 14;
 const MIN_CONFIDENCE = 0.85;
 const MAX_NEW_IPS_PER_RUN = 15;
@@ -101,7 +101,49 @@ function isProtectedUa(ua) {
   return false;
 }
 
-async function analyzeWithGemini(summary, existingIntel, apiKey) {
+async function resolveLatestGeminiModel(apiKey) {
+  if (process.env.GEMINI_MODEL) {
+    return process.env.GEMINI_MODEL;
+  }
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}&pageSize=100`
+    );
+    if (!res.ok) return FALLBACK_GEMINI_MODEL;
+    const data = await res.json();
+    const candidates = (data.models ?? []).filter((m) => {
+      const name = (m.name || '').replace(/^models\//, '');
+      const methods = m.supportedGenerationMethods ?? [];
+      if (!name.startsWith('gemini-') || !methods.includes('generateContent')) return false;
+      if (/embedding|imagen|veo|tts|audio|robotics|computer-use|exp|preview/i.test(name)) {
+        return false;
+      }
+      return /flash|pro/i.test(name);
+    });
+
+    if (candidates.length === 0) return FALLBACK_GEMINI_MODEL;
+
+    candidates.sort((a, b) => {
+      const na = a.name.replace(/^models\//, '');
+      const nb = b.name.replace(/^models\//, '');
+      const va = (na.match(/gemini-(\d+(?:\.\d+)?)/)?.[1] ?? '0').split('.').map(Number);
+      const vb = (nb.match(/gemini-(\d+(?:\.\d+)?)/)?.[1] ?? '0').split('.').map(Number);
+      for (let i = 0; i < Math.max(va.length, vb.length); i++) {
+        const diff = (vb[i] ?? 0) - (va[i] ?? 0);
+        if (diff !== 0) return diff;
+      }
+      // Prefer standard flash over flash-lite over pro for fast structured JSON
+      const rank = (n) => (n.includes('flash-lite') ? 2 : n.includes('flash') ? 3 : 1);
+      return rank(nb) - rank(na);
+    });
+
+    return candidates[0].name.replace(/^models\//, '');
+  } catch {
+    return FALLBACK_GEMINI_MODEL;
+  }
+}
+
+async function analyzeWithGemini(summary, existingIntel, apiKey, modelName) {
   const topProbeIps = [...summary.byProbeIpDetail.values()]
     .sort((a, b) => b.count - a.count)
     .slice(0, 40)
@@ -188,7 +230,7 @@ async function analyzeWithGemini(summary, existingIntel, apiKey) {
   };
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    GEMINI_MODEL
+    modelName
   )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
   const res = await fetch(url, {
@@ -355,8 +397,9 @@ async function main() {
 
   let geminiResult = null;
   if (geminiApiKey) {
-    console.log(`Analyzing probe patterns with Gemini (${GEMINI_MODEL})...`);
-    geminiResult = await analyzeWithGemini(summary, intel, geminiApiKey);
+    const modelName = await resolveLatestGeminiModel(geminiApiKey);
+    console.log(`Analyzing probe patterns with Gemini (${modelName})...`);
+    geminiResult = await analyzeWithGemini(summary, intel, geminiApiKey, modelName);
   } else {
     console.warn('WARNING: GEMINI_API_KEY is not set. Skipping Gemini threat intelligence step.');
   }
