@@ -1,0 +1,9 @@
+for ZONE in $(curl -s "https://api.cloudflare.com/client/v4/zones?account.id=$ACCOUNT&per_page=50" \
+  -H "Authorization: Bearer $TOKEN" | jq -r '.result[].id'); do
+  curl -s -X PUT "https://api.cloudflare.com/client/v4/zones/$ZONE/rulesets/phases/http_request_firewall_custom/entrypoint" \
+    -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+    --data '{"rules":[{"action":"block","expression":"(http.request.uri.path contains \".env\")","description":"Block .env path access","enabled":true}]}'
+  echo " -> $ZONE"
+done
+
+(ip.geoip.country in {"CN" "RU" "IR" "KP" "PK" "DZ" "AO" "BJ" "BW" "BF" "BI" "CV" "CM" "CF" "TD" "KM" "CG" "CD" "CI" "DJ" "EG" "GQ" "ER" "SZ" "ET" "GA" "GM" "GH" "GN" "GW" "KE" "LS" "LR" "LY" "MG" "MW" "ML" "MR" "MU" "MA" "MZ" "NA" "NE" "NG" "RW" "ST" "SN" "SC" "SL" "SO" "SS" "SD" "TZ" "TG" "TN" "UG" "ZM" "ZW" "AR" "BO" "BR" "CL" "CO" "EC" "GY" "PY" "PE" "SR" "UY" "VE"})

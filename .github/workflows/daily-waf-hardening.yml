@@ -1,0 +1,54 @@
+name: Daily Cloudflare WAF Hardening
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview changes without updating Cloudflare or committing state'
+        required: false
+        type: boolean
+        default: false
+      hours:
+        description: 'Lookback window in hours'
+        required: false
+        type: string
+        default: '24'
+
+permissions:
+  contents: write
+
+jobs:
+  harden-waf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run daily observability & WAF hardening
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          LOOKBACK_HOURS: ${{ inputs.hours || '24' }}
+        run: node scripts/daily-hardening.mjs
+
+      - name: Commit updated threat intel state
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet state/threat-intel.json; then
+            git add state/threat-intel.json
+            git commit -m "chore(waf): update daily threat intel [skip ci]"
+            git push
+          else
+            echo "No threat-intel.json changes to commit."
+          fi

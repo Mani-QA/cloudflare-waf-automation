@@ -1,0 +1,8 @@
+# Preview changes without modifying Cloudflare
+node c:\Users\Maniv\Code\Cloudflare\apply-waf-rules.mjs --dry-run
+
+# Apply to a single zone
+node c:\Users\Maniv\Code\Cloudflare\apply-waf-rules.mjs --zone example.com
+
+# Apply to all zones in the account
+node c:\Users\Maniv\Code\Cloudflare\apply-waf-rules.mjs
