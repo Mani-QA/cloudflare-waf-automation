@@ -1,54 +1,265 @@
 {
   "version": 1,
   "countries": [
-    "CN", "RU", "IR", "KP", "PK", "DZ", "AO", "BJ", "BW", "BF",
-    "BI", "CV", "CM", "CF", "TD", "KM", "CG", "CD", "CI", "DJ",
-    "EG", "GQ", "ER", "SZ", "ET", "GA", "GM", "GH", "GN", "GW",
-    "KE", "LS", "LR", "LY", "MG", "MW", "ML", "MR", "MU", "MA",
-    "MZ", "NA", "NE", "NG", "RW", "ST", "SN", "SC", "SL", "SO",
-    "SS", "SD", "TZ", "TG", "TN", "UG", "ZM", "ZW", "AR", "BO",
-    "BR", "CL", "CO", "EC", "GY", "PY", "PE", "SR", "UY", "VE"
+    "CN",
+    "RU",
+    "IR",
+    "KP",
+    "PK",
+    "DZ",
+    "AO",
+    "BJ",
+    "BW",
+    "BF",
+    "BI",
+    "CV",
+    "CM",
+    "CF",
+    "TD",
+    "KM",
+    "CG",
+    "CD",
+    "CI",
+    "DJ",
+    "EG",
+    "GQ",
+    "ER",
+    "SZ",
+    "ET",
+    "GA",
+    "GM",
+    "GH",
+    "GN",
+    "GW",
+    "KE",
+    "LS",
+    "LR",
+    "LY",
+    "MG",
+    "MW",
+    "ML",
+    "MR",
+    "MU",
+    "MA",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "RW",
+    "ST",
+    "SN",
+    "SC",
+    "SL",
+    "SO",
+    "SS",
+    "SD",
+    "TZ",
+    "TG",
+    "TN",
+    "UG",
+    "ZM",
+    "ZW",
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "EC",
+    "GY",
+    "PY",
+    "PE",
+    "SR",
+    "UY",
+    "VE"
   ],
   "pathContains": [
-    { "value": "/.env", "source": "baseline", "reason": "Environment file leak probe" },
-    { "value": "/.git", "source": "baseline", "reason": "Git repository leak probe" },
-    { "value": "/.svn", "source": "baseline", "reason": "SVN metadata probe" },
-    { "value": "/.hg", "source": "baseline", "reason": "Mercurial metadata probe" },
-    { "value": "/_darcs/", "source": "baseline", "reason": "Darcs VCS probe" },
-    { "value": "/.htaccess", "source": "baseline", "reason": "Apache config probe" },
-    { "value": "/.htpasswd", "source": "baseline", "reason": "Apache password file probe" },
-    { "value": "/.aws", "source": "baseline", "reason": "AWS credentials probe" },
-    { "value": "/.ds_store", "source": "baseline", "reason": "macOS metadata probe" },
-    { "value": "/.ssh", "source": "baseline", "reason": "SSH key probe" },
-    { "value": "wp-config", "source": "baseline", "reason": "WordPress config probe" },
-    { "value": "/wp-admin/install.php", "source": "baseline", "reason": "WordPress installer probe" },
-    { "value": "/wp-login.php", "source": "baseline", "reason": "WordPress brute-force probe" },
-    { "value": "wp_filemanager.php", "source": "baseline", "reason": "WP file manager exploit probe" },
-    { "value": "xmlrpc.php", "source": "baseline", "reason": "WordPress XML-RPC abuse" },
-    { "value": "wlwmanifest.xml", "source": "baseline", "reason": "Windows Live Writer probe" },
-    { "value": "/phpinfo.php", "source": "baseline", "reason": "PHP info disclosure probe" },
-    { "value": "/info.php", "source": "baseline", "reason": "PHP info disclosure probe" },
-    { "value": "phpmyadmin", "source": "baseline", "reason": "phpMyAdmin probe" },
-    { "value": "/pma/", "source": "baseline", "reason": "phpMyAdmin probe" },
-    { "value": "/adminer", "source": "baseline", "reason": "Adminer DB UI probe" },
-    { "value": "/vendor/phpunit", "source": "baseline", "reason": "PHPUnit RCE probe" },
-    { "value": "eval-stdin.php", "source": "baseline", "reason": "PHPUnit RCE probe" },
-    { "value": "/cgi-bin/", "source": "baseline", "reason": "CGI exploit probe" },
-    { "value": "/nuclei.svg", "source": "baseline", "reason": "Nuclei scanner probe" },
-    { "value": "/storage/logs/laravel.log", "source": "baseline", "reason": "Laravel log disclosure probe" },
-    { "value": "/config/env.js", "source": "baseline", "reason": "JS env config probe" },
-    { "value": "/sites/default/settings.php", "source": "baseline", "reason": "Drupal settings probe" }
+    {
+      "value": "/.env",
+      "source": "baseline",
+      "reason": "Environment file leak probe"
+    },
+    {
+      "value": "/.git",
+      "source": "baseline",
+      "reason": "Git repository leak probe"
+    },
+    {
+      "value": "/.svn",
+      "source": "baseline",
+      "reason": "SVN metadata probe"
+    },
+    {
+      "value": "/.hg",
+      "source": "baseline",
+      "reason": "Mercurial metadata probe"
+    },
+    {
+      "value": "/_darcs/",
+      "source": "baseline",
+      "reason": "Darcs VCS probe"
+    },
+    {
+      "value": "/.htaccess",
+      "source": "baseline",
+      "reason": "Apache config probe"
+    },
+    {
+      "value": "/.htpasswd",
+      "source": "baseline",
+      "reason": "Apache password file probe"
+    },
+    {
+      "value": "/.aws",
+      "source": "baseline",
+      "reason": "AWS credentials probe"
+    },
+    {
+      "value": "/.ds_store",
+      "source": "baseline",
+      "reason": "macOS metadata probe"
+    },
+    {
+      "value": "/.ssh",
+      "source": "baseline",
+      "reason": "SSH key probe"
+    },
+    {
+      "value": "wp-config",
+      "source": "baseline",
+      "reason": "WordPress config probe"
+    },
+    {
+      "value": "/wp-admin/install.php",
+      "source": "baseline",
+      "reason": "WordPress installer probe"
+    },
+    {
+      "value": "/wp-login.php",
+      "source": "baseline",
+      "reason": "WordPress brute-force probe"
+    },
+    {
+      "value": "wp_filemanager.php",
+      "source": "baseline",
+      "reason": "WP file manager exploit probe"
+    },
+    {
+      "value": "xmlrpc.php",
+      "source": "baseline",
+      "reason": "WordPress XML-RPC abuse"
+    },
+    {
+      "value": "wlwmanifest.xml",
+      "source": "baseline",
+      "reason": "Windows Live Writer probe"
+    },
+    {
+      "value": "/phpinfo.php",
+      "source": "baseline",
+      "reason": "PHP info disclosure probe"
+    },
+    {
+      "value": "/info.php",
+      "source": "baseline",
+      "reason": "PHP info disclosure probe"
+    },
+    {
+      "value": "phpmyadmin",
+      "source": "baseline",
+      "reason": "phpMyAdmin probe"
+    },
+    {
+      "value": "/pma/",
+      "source": "baseline",
+      "reason": "phpMyAdmin probe"
+    },
+    {
+      "value": "/adminer",
+      "source": "baseline",
+      "reason": "Adminer DB UI probe"
+    },
+    {
+      "value": "/vendor/phpunit",
+      "source": "baseline",
+      "reason": "PHPUnit RCE probe"
+    },
+    {
+      "value": "eval-stdin.php",
+      "source": "baseline",
+      "reason": "PHPUnit RCE probe"
+    },
+    {
+      "value": "/cgi-bin/",
+      "source": "baseline",
+      "reason": "CGI exploit probe"
+    },
+    {
+      "value": "/nuclei.svg",
+      "source": "baseline",
+      "reason": "Nuclei scanner probe"
+    },
+    {
+      "value": "/storage/logs/laravel.log",
+      "source": "baseline",
+      "reason": "Laravel log disclosure probe"
+    },
+    {
+      "value": "/config/env.js",
+      "source": "baseline",
+      "reason": "JS env config probe"
+    },
+    {
+      "value": "/sites/default/settings.php",
+      "source": "baseline",
+      "reason": "Drupal settings probe"
+    }
   ],
   "pathSuffixes": [
-    { "value": ".env", "source": "baseline", "reason": "Environment file" },
-    { "value": ".sql", "source": "baseline", "reason": "SQL dump" },
-    { "value": ".sql.gz", "source": "baseline", "reason": "Compressed SQL dump" },
-    { "value": ".bak", "source": "baseline", "reason": "Backup file" },
-    { "value": ".swp", "source": "baseline", "reason": "Vim swap file" },
-    { "value": ".old", "source": "baseline", "reason": "Old backup file" },
-    { "value": ".orig", "source": "baseline", "reason": "Original backup file" },
-    { "value": ".save", "source": "baseline", "reason": "Saved backup file" },
-    { "value": "~", "source": "baseline", "reason": "Editor backup file" }
+    {
+      "value": ".env",
+      "source": "baseline",
+      "reason": "Environment file"
+    },
+    {
+      "value": ".sql",
+      "source": "baseline",
+      "reason": "SQL dump"
+    },
+    {
+      "value": ".sql.gz",
+      "source": "baseline",
+      "reason": "Compressed SQL dump"
+    },
+    {
+      "value": ".bak",
+      "source": "baseline",
+      "reason": "Backup file"
+    },
+    {
+      "value": ".swp",
+      "source": "baseline",
+      "reason": "Vim swap file"
+    },
+    {
+      "value": ".old",
+      "source": "baseline",
+      "reason": "Old backup file"
+    },
+    {
+      "value": ".orig",
+      "source": "baseline",
+      "reason": "Original backup file"
+    },
+    {
+      "value": ".save",
+      "source": "baseline",
+      "reason": "Saved backup file"
+    },
+    {
+      "value": "~",
+      "source": "baseline",
+      "reason": "Editor backup file"
+    }
   ],
   "userAgentExact": [
     "",
@@ -60,38 +271,170 @@
     "https://"
   ],
   "userAgentContains": [
-    { "value": "tlm-audit-scanner", "source": "baseline", "reason": "Observed audit scanner" },
-    { "value": "nx-zdhub", "source": "baseline", "reason": "Observed scanner bot" },
-    { "value": "headlesschrome", "source": "baseline", "reason": "Headless browser bot" },
-    { "value": "sqlmap", "source": "baseline", "reason": "SQL injection scanner" },
-    { "value": "nikto", "source": "baseline", "reason": "Vulnerability scanner" },
-    { "value": "nuclei", "source": "baseline", "reason": "Vulnerability scanner" },
-    { "value": "wpscan", "source": "baseline", "reason": "WordPress scanner" },
-    { "value": "zgrab", "source": "baseline", "reason": "Internet scanner" },
-    { "value": "masscan", "source": "baseline", "reason": "Port/HTTP scanner" },
-    { "value": "acunetix", "source": "baseline", "reason": "Vulnerability scanner" },
-    { "value": "nessus", "source": "baseline", "reason": "Vulnerability scanner" },
-    { "value": "openvas", "source": "baseline", "reason": "Vulnerability scanner" },
-    { "value": "dirbuster", "source": "baseline", "reason": "Directory brute-forcer" },
-    { "value": "gobuster", "source": "baseline", "reason": "Directory brute-forcer" },
-    { "value": "feroxbuster", "source": "baseline", "reason": "Directory brute-forcer" },
-    { "value": "ffuf", "source": "baseline", "reason": "Web fuzzer" },
-    { "value": "nmap", "source": "baseline", "reason": "Network scanner" },
-    { "value": "netsparker", "source": "baseline", "reason": "Vulnerability scanner" },
-    { "value": "havij", "source": "baseline", "reason": "SQL injection tool" },
-    { "value": "hydra", "source": "baseline", "reason": "Credential brute-forcer" },
-    { "value": "medusa", "source": "baseline", "reason": "Credential brute-forcer" },
-    { "value": "censys", "source": "baseline", "reason": "Internet scanner" },
-    { "value": "shodan", "source": "baseline", "reason": "Internet scanner" }
+    {
+      "value": "tlm-audit-scanner",
+      "source": "baseline",
+      "reason": "Observed audit scanner"
+    },
+    {
+      "value": "nx-zdhub",
+      "source": "baseline",
+      "reason": "Observed scanner bot"
+    },
+    {
+      "value": "headlesschrome",
+      "source": "baseline",
+      "reason": "Headless browser bot"
+    },
+    {
+      "value": "sqlmap",
+      "source": "baseline",
+      "reason": "SQL injection scanner"
+    },
+    {
+      "value": "nikto",
+      "source": "baseline",
+      "reason": "Vulnerability scanner"
+    },
+    {
+      "value": "nuclei",
+      "source": "baseline",
+      "reason": "Vulnerability scanner"
+    },
+    {
+      "value": "wpscan",
+      "source": "baseline",
+      "reason": "WordPress scanner"
+    },
+    {
+      "value": "zgrab",
+      "source": "baseline",
+      "reason": "Internet scanner"
+    },
+    {
+      "value": "masscan",
+      "source": "baseline",
+      "reason": "Port/HTTP scanner"
+    },
+    {
+      "value": "acunetix",
+      "source": "baseline",
+      "reason": "Vulnerability scanner"
+    },
+    {
+      "value": "nessus",
+      "source": "baseline",
+      "reason": "Vulnerability scanner"
+    },
+    {
+      "value": "openvas",
+      "source": "baseline",
+      "reason": "Vulnerability scanner"
+    },
+    {
+      "value": "dirbuster",
+      "source": "baseline",
+      "reason": "Directory brute-forcer"
+    },
+    {
+      "value": "gobuster",
+      "source": "baseline",
+      "reason": "Directory brute-forcer"
+    },
+    {
+      "value": "feroxbuster",
+      "source": "baseline",
+      "reason": "Directory brute-forcer"
+    },
+    {
+      "value": "ffuf",
+      "source": "baseline",
+      "reason": "Web fuzzer"
+    },
+    {
+      "value": "nmap",
+      "source": "baseline",
+      "reason": "Network scanner"
+    },
+    {
+      "value": "netsparker",
+      "source": "baseline",
+      "reason": "Vulnerability scanner"
+    },
+    {
+      "value": "havij",
+      "source": "baseline",
+      "reason": "SQL injection tool"
+    },
+    {
+      "value": "hydra",
+      "source": "baseline",
+      "reason": "Credential brute-forcer"
+    },
+    {
+      "value": "medusa",
+      "source": "baseline",
+      "reason": "Credential brute-forcer"
+    },
+    {
+      "value": "censys",
+      "source": "baseline",
+      "reason": "Internet scanner"
+    },
+    {
+      "value": "shodan",
+      "source": "baseline",
+      "reason": "Internet scanner"
+    }
   ],
   "ips": [
-    { "ip": "88.119.168.50", "source": "baseline", "hits": 7221, "reason": "High-volume 404 probe scanner (NL)" },
-    { "ip": "93.123.109.247", "source": "baseline", "hits": 2275, "reason": "TLM-Audit-Scanner/2.0 (NL)" },
-    { "ip": "195.178.110.247", "source": "baseline", "hits": 1262, "reason": "High-volume 404 probe scanner (NL)" },
-    { "ip": "195.178.110.242", "source": "baseline", "hits": 484, "reason": "Nx-zDHub scanner (NL)" },
-    { "ip": "172.196.43.77", "source": "baseline", "hits": 1691, "reason": "High-volume 404 probe scanner (NZ)" },
-    { "ip": "172.204.88.207", "source": "baseline", "hits": 684, "reason": "High-volume 404 probe scanner (NZ)" },
-    { "ip": "20.199.187.7", "source": "baseline", "hits": 807, "reason": "High-volume 404 probe scanner (CH)" },
-    { "ip": "20.28.216.53", "source": "baseline", "hits": 525, "reason": "High-volume 404 probe scanner (AU)" }
+    {
+      "ip": "88.119.168.50",
+      "source": "baseline",
+      "hits": 7221,
+      "reason": "High-volume 404 probe scanner (NL)"
+    },
+    {
+      "ip": "93.123.109.247",
+      "source": "baseline",
+      "hits": 2275,
+      "reason": "TLM-Audit-Scanner/2.0 (NL)"
+    },
+    {
+      "ip": "195.178.110.247",
+      "source": "baseline",
+      "hits": 1262,
+      "reason": "High-volume 404 probe scanner (NL)"
+    },
+    {
+      "ip": "195.178.110.242",
+      "source": "baseline",
+      "hits": 484,
+      "reason": "Nx-zDHub scanner (NL)"
+    },
+    {
+      "ip": "172.196.43.77",
+      "source": "baseline",
+      "hits": 1691,
+      "reason": "High-volume 404 probe scanner (NZ)"
+    },
+    {
+      "ip": "172.204.88.207",
+      "source": "baseline",
+      "hits": 684,
+      "reason": "High-volume 404 probe scanner (NZ)"
+    },
+    {
+      "ip": "20.199.187.7",
+      "source": "baseline",
+      "hits": 807,
+      "reason": "High-volume 404 probe scanner (CH)"
+    },
+    {
+      "ip": "20.28.216.53",
+      "source": "baseline",
+      "hits": 525,
+      "reason": "High-volume 404 probe scanner (AU)"
+    }
   ]
 }
