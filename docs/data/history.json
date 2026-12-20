@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-20",
+    "timestamp": "2026-12-20T07:32:17.791Z",
+    "windowHours": 24,
+    "zonesAnalyzed": 41,
+    "totalRequests": 68374,
+    "model": "none",
+    "summary": "Scheduled check ran without GEMINI_API_KEY; enforced baseline and TTL expiration.",
+    "addedIps": [],
+    "addedPaths": [],
+    "addedUas": [],
+    "expiredIps": [],
+    "rejected": [],
+    "wafRollout": {
+      "created": 0,
+      "updated": 0,
+      "unchanged": 41,
+      "failed": 0
+    }
+  },
+  {
     "date": "2026-12-19",
     "timestamp": "2026-12-19T07:23:26.347Z",
     "windowHours": 24,
