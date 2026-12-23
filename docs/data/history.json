@@ -1,6 +1,42 @@
 [
   {
     "date": "2026-12-23",
+    "timestamp": "2026-12-23T13:47:19.208Z",
+    "windowHours": 24,
+    "zonesAnalyzed": 41,
+    "totalRequests": 100542,
+    "model": "gemini-3.8-flash",
+    "summary": "Analysis of 24-hour HTTP 404/400/405 telemetry identified distinct automated reconnaissance campaigns targeting sensitive backups, database dumps, cloud provider service keys, webshells, and Spring Boot Actuator endpoints across multiple zones. Suspicious IPs were confirmed via multi-tenant probing and targeted exploit patterns, excluding Cloudflare-allocated ranges. Highly specific credential paths and a spoofed/malformed User-Agent were identified for blocking.",
+    "addedIps": [
+      "193.47.62.32",
+      "192.253.209.129",
+      "193.47.62.120",
+      "93.123.109.165",
+      "91.92.40.98",
+      "45.148.10.123"
+    ],
+    "addedPaths": [
+      "/actuator/",
+      "/.kube/",
+      "/.docker/",
+      "service-account.json",
+      "/.netrc",
+      "/wp-content/debug.log"
+    ],
+    "addedUas": [
+      "mozlila"
+    ],
+    "expiredIps": [],
+    "rejected": [],
+    "wafRollout": {
+      "created": 0,
+      "updated": 41,
+      "unchanged": 0,
+      "failed": 0
+    }
+  },
+  {
+    "date": "2026-12-23",
     "timestamp": "2026-12-23T13:41:34.175Z",
     "windowHours": 24,
     "zonesAnalyzed": 41,

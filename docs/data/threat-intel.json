@@ -212,6 +212,42 @@
       "value": "/sites/default/settings.php",
       "source": "baseline",
       "reason": "Drupal settings probe"
+    },
+    {
+      "value": "/actuator/",
+      "source": "gemini",
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "reason": "Spring Boot Actuator discovery probes seeking exposed environment variables, configurations, and internal application details."
+    },
+    {
+      "value": "/.kube/",
+      "source": "gemini",
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "reason": "Probing for exposed Kubernetes cluster administration configs and credential secrets."
+    },
+    {
+      "value": "/.docker/",
+      "source": "gemini",
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "reason": "Probing for exposed Docker daemon and registry authentication configurations (e.g., config.json)."
+    },
+    {
+      "value": "service-account.json",
+      "source": "gemini",
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "reason": "Targeted probing for exposed Google Cloud and Kubernetes service account private key files."
+    },
+    {
+      "value": "/.netrc",
+      "source": "gemini",
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "reason": "Probing for Unix netrc auto-login configuration files containing plaintext credentials."
+    },
+    {
+      "value": "/wp-content/debug.log",
+      "source": "gemini",
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "reason": "WordPress debug log disclosure probes containing sensitive application errors, tokens, and stack traces."
     }
   ],
   "pathSuffixes": [
@@ -380,6 +416,12 @@
       "value": "shodan",
       "source": "baseline",
       "reason": "Internet scanner"
+    },
+    {
+      "value": "mozlila",
+      "source": "gemini",
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "reason": "Malformed User-Agent containing intentional misspellings ('Mozlila', 'Bulid', 'Moblie') indicative of automated scanning botnets attempting "
     }
   ],
   "ips": [
@@ -430,6 +472,54 @@
       "source": "baseline",
       "hits": 525,
       "reason": "High-volume 404 probe scanner (AU)"
+    },
+    {
+      "ip": "193.47.62.32",
+      "source": "gemini",
+      "hits": 1966,
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "expiresAt": "2027-01-06T13:46:40.715Z",
+      "reason": "Mass scanning database backups, archive dumps, and postgres exports across multiple zones (/logs.tar.gz, /db.dmp, /production.db, /postgres."
+    },
+    {
+      "ip": "192.253.209.129",
+      "source": "gemini",
+      "hits": 976,
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "expiresAt": "2027-01-06T13:46:40.715Z",
+      "reason": "Probing known webshell, backdoor, and vulnerable WordPress plugin endpoints (/wp-admin/css/bolt.php, /wp-includes/assets/about5.php, /wp-con"
+    },
+    {
+      "ip": "193.47.62.120",
+      "source": "gemini",
+      "hits": 98,
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "expiresAt": "2027-01-06T13:46:40.715Z",
+      "reason": "Cross-zone credential hunter probing Docker configurations and cloud provider service accounts across 5 zones."
+    },
+    {
+      "ip": "93.123.109.165",
+      "source": "gemini",
+      "hits": 134,
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "expiresAt": "2027-01-06T13:46:40.715Z",
+      "reason": "Systematic multi-zone scanner enumerating WordPress plugin versions and backup configurations across 6 zones."
+    },
+    {
+      "ip": "91.92.40.98",
+      "source": "gemini",
+      "hits": 106,
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "expiresAt": "2027-01-06T13:46:40.715Z",
+      "reason": "Targeted scanning for Kubernetes configs, client secrets, and Bedrock/cloud credential files (/secrets.txt, /bedrock-credentials.json, /.kub"
+    },
+    {
+      "ip": "45.148.10.123",
+      "source": "gemini",
+      "hits": 90,
+      "addedAt": "2026-12-23T13:46:40.715Z",
+      "expiresAt": "2027-01-06T13:46:40.715Z",
+      "reason": "Multi-zone crawler probing AWS credentials, Actuator environment endpoints, and netrc configuration files across 4 zones."
     }
   ]
 }
