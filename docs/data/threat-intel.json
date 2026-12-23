@@ -282,11 +282,6 @@
       "reason": "Observed scanner bot"
     },
     {
-      "value": "headlesschrome",
-      "source": "baseline",
-      "reason": "Headless browser bot"
-    },
-    {
       "value": "sqlmap",
       "source": "baseline",
       "reason": "SQL injection scanner"
