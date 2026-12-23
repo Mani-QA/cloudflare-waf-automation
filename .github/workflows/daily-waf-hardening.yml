@@ -36,6 +36,7 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-helium
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
           LOOKBACK_HOURS: ${{ inputs.hours || '24' }}
         run: node scripts/daily-hardening.mjs
