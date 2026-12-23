@@ -51,6 +51,9 @@ const GENERIC_UA_TOKENS = new Set([
   'x86_64',
   'win64',
   'x64',
+  // Playwright CI tests run headless Chromium against qademo.com;
+  // blocking this UA breaks the scheduled test suite.
+  'headlesschrome',
 ]);
 
 function parseArgs(argv) {

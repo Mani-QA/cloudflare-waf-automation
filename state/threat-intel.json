@@ -62,7 +62,6 @@
   "userAgentContains": [
     { "value": "tlm-audit-scanner", "source": "baseline", "reason": "Observed audit scanner" },
     { "value": "nx-zdhub", "source": "baseline", "reason": "Observed scanner bot" },
-    { "value": "headlesschrome", "source": "baseline", "reason": "Headless browser bot" },
     { "value": "sqlmap", "source": "baseline", "reason": "SQL injection scanner" },
     { "value": "nikto", "source": "baseline", "reason": "Vulnerability scanner" },
     { "value": "nuclei", "source": "baseline", "reason": "Vulnerability scanner" },
