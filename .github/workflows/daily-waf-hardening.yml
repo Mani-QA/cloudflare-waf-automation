@@ -19,12 +19,22 @@ on:
 permissions:
   contents: write
 
+# Queue overlapping runs instead of letting two hardening runs race
+# to push the state commit (run 51346221788 lost that race).
+concurrency:
+  group: daily-waf-hardening
+  cancel-in-progress: false
+
 jobs:
   harden-waf:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Full history so the commit step can rebase onto a newer
+          # main if a push lands while this run is hardening.
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -49,6 +59,16 @@ jobs:
           if ! git diff --quiet state/threat-intel.json docs/data/history.json docs/data/threat-intel.json; then
             git add state/threat-intel.json docs/data/history.json docs/data/threat-intel.json
             git commit -m "chore(waf): update daily threat intel & history [skip ci]"
+            # A commit landing on main during the run rejects this push.
+            # Rebase the state commit onto it and retry instead of
+            # failing the run and losing the state/history update.
+            for attempt in 1 2 3; do
+              if git push; then
+                exit 0
+              fi
+              echo "Push rejected (attempt ${attempt}), rebasing on latest main..."
+              git pull --rebase origin main
+            done
             git push
           else
             echo "No state or history changes to commit."
