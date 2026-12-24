@@ -1,5 +1,52 @@
 [
   {
+    "date": "2026-12-24",
+    "timestamp": "2026-12-24T08:14:56.516Z",
+    "windowHours": 24,
+    "zonesAnalyzed": 41,
+    "totalRequests": 85089,
+    "model": "gemini-helium",
+    "summary": "Across 85,089 probe requests in 24 hours, telemetry shows active unblocked WordPress webshell/backdoor scanners, cloud credential and config leak scanners (especially from 91.92.47.0/24, 93.123.109.0/24, 104.234.32.0/24, 185.177.72.0/24, and select GCP/hosting IPs), and backup archive enumeration. Cloudflare IPv6 address 2a06:98c0:3600::103, already blocked IPs/patterns, synthetic product API checks, and normal/spoofed browser and generic curl User-Agents were excluded. No high-confidence malicious User-Agent substrings were observed in topProbeUas.",
+    "addedIps": [
+      "98.159.37.100",
+      "104.234.32.53",
+      "216.24.210.183",
+      "93.123.109.166",
+      "93.123.109.107",
+      "91.92.47.78",
+      "91.92.47.77",
+      "91.92.47.80",
+      "91.92.47.79",
+      "45.148.10.80",
+      "116.202.32.247",
+      "185.177.72.13",
+      "34.15.186.76",
+      "185.177.72.66",
+      "34.151.173.122"
+    ],
+    "addedPaths": [
+      "alfa-rex.php",
+      "wp-conflg.php",
+      "atomlib.php",
+      "application_default_credentials.json",
+      "aws-credentials.json",
+      "gcp-credentials.json",
+      "/.composer/auth.json",
+      "/.wp-includes/js/jquery/bypass.php",
+      "wp-includes/phpmailer/about.php",
+      "wp-content/themes/twentytwentytwo/av.php"
+    ],
+    "addedUas": [],
+    "expiredIps": [],
+    "rejected": [],
+    "wafRollout": {
+      "created": 0,
+      "updated": 41,
+      "unchanged": 0,
+      "failed": 0
+    }
+  },
+  {
     "date": "2026-12-23",
     "timestamp": "2026-12-23T13:47:19.208Z",
     "windowHours": 24,

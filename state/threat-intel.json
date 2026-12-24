@@ -248,6 +248,66 @@
       "source": "gemini",
       "addedAt": "2026-12-23T13:46:40.715Z",
       "reason": "WordPress debug log disclosure probes containing sensitive application errors, tokens, and stack traces."
+    },
+    {
+      "value": "alfa-rex.php",
+      "source": "gemini",
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "reason": "Known malicious PHP webshell filename repeatedly probed under WordPress REST API directories."
+    },
+    {
+      "value": "wp-conflg.php",
+      "source": "gemini",
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "reason": "Typosquatted backdoor/webshell filename impersonating wp-config.php probed across wp-includes and uploads."
+    },
+    {
+      "value": "atomlib.php",
+      "source": "gemini",
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "reason": "Known WordPress webshell/backdoor filename probed without blocking the reserved /.well-known/ prefix."
+    },
+    {
+      "value": "application_default_credentials.json",
+      "source": "gemini",
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "reason": "Google Cloud Application Default Credentials file leak probe with no legitimate public web use."
+    },
+    {
+      "value": "aws-credentials.json",
+      "source": "gemini",
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "reason": "AWS credential file leak probe with no legitimate public web use."
+    },
+    {
+      "value": "gcp-credentials.json",
+      "source": "gemini",
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "reason": "GCP credential file leak probe with no legitimate public web use."
+    },
+    {
+      "value": "/.composer/auth.json",
+      "source": "gemini",
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "reason": "PHP Composer authentication token leak probe."
+    },
+    {
+      "value": "/.wp-includes/js/jquery/bypass.php",
+      "source": "gemini",
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "reason": "WordPress jQuery directory webshell/bypass backdoor probe."
+    },
+    {
+      "value": "wp-includes/phpmailer/about.php",
+      "source": "gemini",
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "reason": "Known WordPress PHPMailer webshell path with no legitimate core file."
+    },
+    {
+      "value": "wp-content/themes/twentytwentytwo/av.php",
+      "source": "gemini",
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "reason": "Known malicious webshell path targeting the default Twenty Twenty-Two theme."
     }
   ],
   "pathSuffixes": [
@@ -520,6 +580,126 @@
       "addedAt": "2026-12-23T13:46:40.715Z",
       "expiresAt": "2027-01-06T13:46:40.715Z",
       "reason": "Multi-zone crawler probing AWS credentials, Actuator environment endpoints, and netrc configuration files across 4 zones."
+    },
+    {
+      "ip": "98.159.37.100",
+      "source": "gemini",
+      "hits": 1010,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "1,010 probe hits targeting WordPress webshell and backdoor paths including /wp-content/uploads/2021/wp-works.php, /adminfuns.php, /wp-includ"
+    },
+    {
+      "ip": "104.234.32.53",
+      "source": "gemini",
+      "hits": 953,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "953 probe hits targeting WordPress backdoor/webshell paths including /wp-includes/style-engine-session.php, /wp-includes/IXR/class-IXR-cilen"
+    },
+    {
+      "ip": "216.24.210.183",
+      "source": "gemini",
+      "hits": 70,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "70 probe hits targeting notorious WordPress webshells and typosquatted config probes (/wp-includes/rest-api/alfa-rex.php, /wp-includes/custo"
+    },
+    {
+      "ip": "93.123.109.166",
+      "source": "gemini",
+      "hits": 73,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "Multi-zone (4 zones, 73 hits) credential and config leak scanner probing /aws-credentials.json/, /.composer/auth.json/, /config.yml/, and Gr"
+    },
+    {
+      "ip": "93.123.109.107",
+      "source": "gemini",
+      "hits": 19,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "Multi-zone (2 zones, 19 hits) scanner probing /actuator/env/, /.netrc/, /.kube/config/, /config.yml/, and GreenShift settings backup in the "
+    },
+    {
+      "ip": "91.92.47.78",
+      "source": "gemini",
+      "hits": 69,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "69 probe hits scanning for secrets and private keys including /__/firebase/init.json, /secrets.toml, /ssh/id_rsa3, and /ansible/group_vars/a"
+    },
+    {
+      "ip": "91.92.47.77",
+      "source": "gemini",
+      "hits": 69,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "69 probe hits scanning for credentials and tokens including /app/credentials.json, /bedrock/credentials, and /config/tokens.json."
+    },
+    {
+      "ip": "91.92.47.80",
+      "source": "gemini",
+      "hits": 72,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "72 probe hits scanning for credential and config files including /local.settings.json, /application_default_credentials.json, and /api/keys."
+    },
+    {
+      "ip": "91.92.47.79",
+      "source": "gemini",
+      "hits": 68,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "68 probe hits scanning for cloud credentials and configs (/aws-bedrock.json, /config.toml, /swagger.yaml) from the same /24 cluster as 91.92"
+    },
+    {
+      "ip": "45.148.10.80",
+      "source": "gemini",
+      "hits": 391,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "391 probe hits scanning for sensitive config files (/my.cnf, /phplist/config/config.php, /app/etc/local.xml, /requirements.txt) in the same "
+    },
+    {
+      "ip": "116.202.32.247",
+      "source": "gemini",
+      "hits": 230,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "230 probe hits systematically scanning for exposed backup archives and database dumps (/wordpress.tar.gz, /k6.wiki.db, /k6-2024.7z, /archive"
+    },
+    {
+      "ip": "185.177.72.13",
+      "source": "gemini",
+      "hits": 79,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "79 probe hits scanning for exposed API keys, command endpoints, and CGI vulnerabilities (/api/keys, /software/install-updates.cgi, /api/comm"
+    },
+    {
+      "ip": "34.15.186.76",
+      "source": "gemini",
+      "hits": 28,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "28 probe hits scanning specifically for PHP info disclosure and GCP credential files (/php-info.php, /sa.json, /keyfile.json, /gcp-credentia"
+    },
+    {
+      "ip": "185.177.72.66",
+      "source": "gemini",
+      "hits": 55,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "55 probe hits probing sensitive API auth/env/internal routes (/api/admin/auth, /api/auth/v1/pin/verify, /api/env, /api/internal/) in the sam"
+    },
+    {
+      "ip": "34.151.173.122",
+      "source": "gemini",
+      "hits": 40,
+      "addedAt": "2026-12-24T08:14:23.380Z",
+      "expiresAt": "2027-01-07T08:14:23.380Z",
+      "reason": "40 probe hits scanning for PHP info variants and GCP service account keys (/old_phpinfo.php, /_phpinfo.php, /phpversion.php, /sa.json)."
     }
   ]
 }
