@@ -308,6 +308,66 @@
       "source": "gemini",
       "addedAt": "2026-12-24T08:14:23.380Z",
       "reason": "Known malicious webshell path targeting the default Twenty Twenty-Two theme."
+    },
+    {
+      "value": "/_profiler/phpinfo",
+      "source": "gemini",
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "reason": "Symfony debug profiler phpinfo exposure probe."
+    },
+    {
+      "value": "/app_dev.php/_profiler/",
+      "source": "gemini",
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "reason": "Symfony development profiler exposure probe."
+    },
+    {
+      "value": "/ioxi-o.php",
+      "source": "gemini",
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "reason": "Known PHP webshell backdoor probe."
+    },
+    {
+      "value": "/makeasmtp.php",
+      "source": "gemini",
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "reason": "Known malicious SMTP mailer/webshell backdoor probe."
+    },
+    {
+      "value": "/wso112233.php",
+      "source": "gemini",
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "reason": "Known WSO PHP webshell probe."
+    },
+    {
+      "value": "/gecko-new.php",
+      "source": "gemini",
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "reason": "Known Gecko PHP webshell probe."
+    },
+    {
+      "value": "/wp-content/plugins/pwnd-1/pwnd.php",
+      "source": "gemini",
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "reason": "Known WordPress exploit webshell probe."
+    },
+    {
+      "value": "/revslider/revslider.php",
+      "source": "gemini",
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "reason": "Legacy Revolution Slider vulnerability exploit probe."
+    },
+    {
+      "value": "/moddofuns.php",
+      "source": "gemini",
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "reason": "Known WordPress PHP webshell probe."
+    },
+    {
+      "value": "/wp-admin/filefuns.php",
+      "source": "gemini",
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "reason": "Known WordPress file-manager webshell probe."
     }
   ],
   "pathSuffixes": [
@@ -482,6 +542,12 @@
       "source": "gemini",
       "addedAt": "2026-12-23T13:46:40.715Z",
       "reason": "Malformed User-Agent containing intentional misspellings ('Mozlila', 'Bulid', 'Moblie') indicative of automated scanning botnets attempting "
+    },
+    {
+      "value": "cortex-xpanse",
+      "source": "gemini",
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "reason": "Automated internet-wide attack-surface scanner (52 probe hits); matches existing policy blocking internet scanners such as censys and shodan"
     }
   ],
   "ips": [
@@ -700,6 +766,126 @@
       "addedAt": "2026-12-24T08:14:23.380Z",
       "expiresAt": "2027-01-07T08:14:23.380Z",
       "reason": "40 probe hits scanning for PHP info variants and GCP service account keys (/old_phpinfo.php, /_phpinfo.php, /phpversion.php, /sa.json)."
+    },
+    {
+      "ip": "20.122.60.67",
+      "source": "gemini",
+      "hits": 716,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "716 probes across 5 zones targeting PHP webshells (/02.php, /cong.php, /ioxi-o.php, /wp-core.php)."
+    },
+    {
+      "ip": "40.76.112.125",
+      "source": "gemini",
+      "hits": 598,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "598 probes across 3 zones targeting PHP webshells (/moon.php, /wso112233.php, /cong.php)."
+    },
+    {
+      "ip": "185.177.72.29",
+      "source": "gemini",
+      "hits": 418,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "418 probes for /aws/s3/credentials and URL-encoded PHP/config bypass paths; same subnet as already-blocked 185.177.72.13 and .66."
+    },
+    {
+      "ip": "74.235.8.207",
+      "source": "gemini",
+      "hits": 347,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "347 probes across 4 zones targeting webshells and SMTP backdoors (/nqfvanbd.php, /gecko-new.php, /makeasmtp.php)."
+    },
+    {
+      "ip": "192.253.209.142",
+      "source": "gemini",
+      "hits": 254,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "254 probes targeting WordPress webshells (/wp-content/plugins/pwnd-1/pwnd.php, /inputs.php); same subnet as already-blocked 192.253.209.129."
+    },
+    {
+      "ip": "20.94.69.107",
+      "source": "gemini",
+      "hits": 181,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "181 probes targeting webshell and file-manager backdoors (/file-manager.php, /uslipjzt.php, /ae.php)."
+    },
+    {
+      "ip": "93.123.109.10",
+      "source": "gemini",
+      "hits": 63,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "63 automated WordPress plugin readme.txt version-enumeration probes across 6 zones; same subnet as 4 already-blocked scanner IPs."
+    },
+    {
+      "ip": "185.177.72.22",
+      "source": "gemini",
+      "hits": 61,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "61 probes including /cve202615748 exploit path from same scanner subnet as already-blocked 185.177.72.13 and .66."
+    },
+    {
+      "ip": "2a01:7e0:0:151::c",
+      "source": "gemini",
+      "hits": 60,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "60 probes targeting Revolution Slider exploits and PHP webshells (/revslider/revslider.php, /king.php, /lufix.php)."
+    },
+    {
+      "ip": "91.92.40.49",
+      "source": "gemini",
+      "hits": 52,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "52 credential/config leak probes (/sql/client_secrets.json_local, /bitbucket-pipelines.yml, /vercel.json); same subnet as blocked 91.92.40.9"
+    },
+    {
+      "ip": "91.92.40.46",
+      "source": "gemini",
+      "hits": 50,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "50 secret and profiler probes (/api/v1/secrets, /_profiler/phpinfo, /aws/config, /app/amplify.yml)."
+    },
+    {
+      "ip": "91.92.40.47",
+      "source": "gemini",
+      "hits": 49,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "49 cloud and infrastructure secret probes (/etc/boto.cfg, /s3.properties, /ansible/group_vars/all.yml, /gcp.json)."
+    },
+    {
+      "ip": "91.92.40.48",
+      "source": "gemini",
+      "hits": 47,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "47 credential/key leak probes (/.s3cfg, /storage/secrets.txt_temp, /s3.key, /config/sendgrid.json)."
+    },
+    {
+      "ip": "91.92.47.30",
+      "source": "gemini",
+      "hits": 44,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "44 secret/config leak probes (/google-credentials.json, /secrets.toml, /react/config.json); same subnet as blocked 91.92.47.77-80."
+    },
+    {
+      "ip": "91.92.47.32",
+      "source": "gemini",
+      "hits": 42,
+      "addedAt": "2026-12-25T08:32:07.472Z",
+      "expiresAt": "2027-01-08T08:32:07.472Z",
+      "reason": "42 secret and profiler probes (/app_dev.php/_profiler/open, /.cursor/mcp.json, /rpc/secrets.txt-old)."
     }
   ]
 }

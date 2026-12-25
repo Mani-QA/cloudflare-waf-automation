@@ -1,5 +1,54 @@
 [
   {
+    "date": "2026-12-25",
+    "timestamp": "2026-12-25T08:32:35.990Z",
+    "windowHours": 24,
+    "zonesAnalyzed": 41,
+    "totalRequests": 88931,
+    "model": "gemini-helium",
+    "summary": "Analyzed 88,931 404/400/405 probe events over 24 hours across 39 zones. Identified 31 high-confidence malicious scanner IPs spanning multi-zone PHP webshell sweeps, WordPress plugin reconnaissance, URL-encoded path traversal probes, and a coordinated cluster on 91.92.40.x/91.92.47.x targeting cloud, CI/CD, and AI-agent secrets. Excluded Cloudflare IP 2a06:98c0:3600::103, benign app/QA traffic, AhrefsBot, normal browsers, and generic HTTP clients (curl, Go-http-client, HeadlessChrome). Recommended 39 high-confidence path substrings and 1 automated scanner User-Agent substring (Cortex-Xpanse) without duplicating existing blocks.",
+    "addedIps": [
+      "20.122.60.67",
+      "40.76.112.125",
+      "185.177.72.29",
+      "74.235.8.207",
+      "192.253.209.142",
+      "20.94.69.107",
+      "93.123.109.10",
+      "185.177.72.22",
+      "2a01:7e0:0:151::c",
+      "91.92.40.49",
+      "91.92.40.46",
+      "91.92.40.47",
+      "91.92.40.48",
+      "91.92.47.30",
+      "91.92.47.32"
+    ],
+    "addedPaths": [
+      "/_profiler/phpinfo",
+      "/app_dev.php/_profiler/",
+      "/ioxi-o.php",
+      "/makeasmtp.php",
+      "/wso112233.php",
+      "/gecko-new.php",
+      "/wp-content/plugins/pwnd-1/pwnd.php",
+      "/revslider/revslider.php",
+      "/moddofuns.php",
+      "/wp-admin/filefuns.php"
+    ],
+    "addedUas": [
+      "cortex-xpanse"
+    ],
+    "expiredIps": [],
+    "rejected": [],
+    "wafRollout": {
+      "created": 0,
+      "updated": 41,
+      "unchanged": 0,
+      "failed": 0
+    }
+  },
+  {
     "date": "2026-12-24",
     "timestamp": "2026-12-24T08:14:56.516Z",
     "windowHours": 24,
